@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { IoSearchOutline, IoPersonCircleSharp } from "react-icons/io5";
 import { BiSolidOffer } from "react-icons/bi";
 import { FaCompass, FaHeart } from "react-icons/fa";
-import { MdOutlineDashboard } from "react-icons/md";
 
 export default function BottomNav({
   onClick,
@@ -24,17 +23,15 @@ export default function BottomNav({
       id: "Offers",
       icon: <BiSolidOffer />,
       label: "Offers",
-      color: "text-[#C5703F]",
-      bgColor: "bg-orange-50",
-      badge: true,
-      badgeCount: 5,
+      color: "text-green-500",
+      bgColor: "bg-green-50",
     },
     {
       id: "Search",
       icon: <IoSearchOutline />,
       label: "Search",
-      color: "text-green-500",
-      bgColor: "bg-green-50",
+      color: "text-[#C5703F]",
+      bgColor: "bg-orange-50",
     },
     {
       id: "Wishlist",
@@ -42,8 +39,6 @@ export default function BottomNav({
       label: "Wishlist",
       color: "text-pink-500",
       bgColor: "bg-pink-50",
-      badge: true,
-      badgeCount: 3,
     },
     {
       id: "Profile",
@@ -56,7 +51,13 @@ export default function BottomNav({
 
   const handleClick = (item: string) => {
     setActiveItem(item);
-    onClick(`${item} clicked`);
+    
+    // Only call onClick if it's the Offers tab (or any specific tab)
+    if (item === "Offers") {
+      onClick(`${item} clicked`);
+    }
+    // For other items, you can handle navigation directly
+    // or pass a different callback
   };
 
   return (
@@ -93,14 +94,7 @@ export default function BottomNav({
                 
                 {/* Active Indicator */}
                 {activeItem === item.id && (
-                  <div className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                )}
-
-                {/* Badge for Offers and Wishlist */}
-                {item.badge && (
-                  <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white text-xs flex items-center justify-center font-bold animate-bounce">
-                    {item.badgeCount}
-                  </div>
+                  <div className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-current" />
                 )}
               </div>
 
@@ -125,31 +119,7 @@ export default function BottomNav({
         <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-transparent via-[#C5703F] to-transparent rounded-b-full opacity-30" />
       </nav>
 
-      {/* Floating Action Button for Special Action */}
-      <button
-        onClick={() => onClick("Quick Booking clicked")}
-        className="fixed bottom-20 right-4 md:hidden z-40 w-14 h-14 rounded-full bg-gradient-to-r from-[#C5703F] to-orange-500 shadow-lg flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all duration-300 animate-pulse"
-        aria-label="Quick Booking"
-      >
-        <MdOutlineDashboard size={24} />
-        <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-green-500 text-white text-xs flex items-center justify-center font-bold animate-ping">
-          !
-        </div>
-      </button>
-
-      {/* Safety Spacing for Content Above Bottom Nav */}
       <div className="pb-20 md:hidden" />
-
-      {/* Styles for Animations */}
-      <style jsx global>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-5px); }
-        }
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-      `}</style>
     </>
   );
 }
