@@ -51,13 +51,6 @@ export default function BottomNav({
 
   const handleClick = (item: string) => {
     setActiveItem(item);
-    
-    // Only call onClick if it's the Offers tab (or any specific tab)
-    if (item === "Offers") {
-      onClick(`${item} clicked`);
-    }
-    // For other items, you can handle navigation directly
-    // or pass a different callback
   };
 
   return (
